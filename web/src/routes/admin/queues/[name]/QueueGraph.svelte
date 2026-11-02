@@ -106,7 +106,7 @@
         ...seriesOptions,
       },
       {
-        stroke: '#4250af',
+        stroke: '#d92d6b',
         ...seriesOptions,
       },
       {

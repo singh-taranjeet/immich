@@ -41,3 +41,60 @@
     --immich-dark-bg: 14 12 13;
   }
 }
+
+/*
+ * Warm greys instead of the blue-tinted ones: Tailwind's gray/slate/neutral scales (used on most pages)
+ * and the library's dark surfaces all lean blue-violet. Same lightness steps, a touch of the brand's rose.
+ */
+@theme {
+  --color-gray-50: #faf8f9;
+  --color-gray-100: #f4f0f2;
+  --color-gray-200: #e9e3e6;
+  --color-gray-300: #d6cdd1;
+  --color-gray-400: #a99ca2;
+  --color-gray-500: #7a6c72;
+  --color-gray-600: #5b4f54;
+  --color-gray-700: #433a3e;
+  --color-gray-800: #2a2326;
+  --color-gray-900: #1a1618;
+  --color-gray-950: #0e0c0d;
+
+  --color-slate-50: #faf8f9;
+  --color-slate-100: #f4f0f2;
+  --color-slate-200: #e9e3e6;
+  --color-slate-300: #d6cdd1;
+  --color-slate-400: #a99ca2;
+  --color-slate-500: #7a6c72;
+  --color-slate-600: #5b4f54;
+  --color-slate-700: #433a3e;
+  --color-slate-800: #2a2326;
+  --color-slate-900: #1a1618;
+  --color-slate-950: #0e0c0d;
+
+  --color-neutral-50: #faf8f9;
+  --color-neutral-100: #f4f0f2;
+  --color-neutral-200: #e9e3e6;
+  --color-neutral-300: #d6cdd1;
+  --color-neutral-400: #a99ca2;
+  --color-neutral-500: #7a6c72;
+  --color-neutral-600: #5b4f54;
+  --color-neutral-700: #433a3e;
+  --color-neutral-800: #2a2326;
+  --color-neutral-900: #1a1618;
+  --color-neutral-950: #0e0c0d;
+}
+
+@layer base {
+  .dark {
+    /* The page itself, no longer pure black, and the raised surface colour. */
+    --immich-ui-light: #0e0c0d;
+    --immich-ui-gray: #1a1618;
+    --immich-ui-dark: #ebe4e7;
+    --immich-ui-muted: #b8abb1;
+  }
+
+  :root:not(.dark),
+  .light {
+    --immich-ui-gray: #f7f3f5;
+  }
+}
