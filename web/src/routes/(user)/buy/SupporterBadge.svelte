@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Logo } from '@immich/ui';
+  import Logo from '$lib/household/brand/Logo.svelte';
   import { t } from 'svelte-i18n';
 
   interface Props {

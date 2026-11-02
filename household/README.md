@@ -27,6 +27,33 @@ for one household's server. It exists only to build **linux/arm64** images
   migrations are one-way; running an older image against a newer database is unsafe.
 - Only `household-*` workflows run in this fork; upstream workflows are disabled.
 
+## What the household changes (web app: "Photos")
+
+The web app says **Photos**, not Immich, and looks like the rest of the home apps. The changes are
+kept to a few places so an upstream upgrade stays a rebase, not a rewrite.
+
+- `web/src/lib/household/` is all new files: `brand/brand.ts` (the name, colours, source link),
+  `brand/Logo.svelte` (the logo; same props as the one from `@immich/ui`), `brand/theme.css`
+  (rose-pink accent over the library's indigo) and `BottomTabs.svelte` (the phone's tab bar).
+- `household/brand/logo.svg` is the one master drawing. `node household/brand/make-icons.mjs` draws
+  every icon in `web/static/` from it (needs `sharp`; the script says how).
+- `node household/brand/rebrand-i18n.mjs` turns "Immich" into "Photos" in `i18n/en.json`.
+- `node household/brand/check-brand.mjs` fails when a file imports `Logo`/`immichLogo` from
+  `@immich/ui`, English text says Immich again, or the icons/manifest are missing
+  (run by `household-guard.yml`).
+- Patched upstream files (one-line imports unless noted): `AlbumViewer`, `IndividualSharedViewer`,
+  `NavigationBar`, `SharedLinkPage`, `OnboardingHello`, `ErrorLayout` (also drops its Discord/docs
+  links), `DragAndDropUploadOverlay`, `PurchaseInfo`, `buy/SupporterBadge`, `AuthPageLayout`
+  (new backdrop), `UserPageLayout` (room for the tab bar), `app.html` (splash, meta), `app.css`
+  (theme import, tab bar height), `static/manifest.json`, `+layout.svelte`/`+layout.ts`/
+  `SharedLinkPage`/`SharedLinkErrorPage` (page titles), `ServerAboutModal` (the AGPL source line),
+  `BottomInfo`/`UserSettingsList` (no licence panel), `buy/+page.ts` (redirects home),
+  `AccountInfoPanel` (no support link), `commands.ts` (no "My Immich" link), onboarding (no
+  "Mobile app" step), `handle-error.ts`, `server/Dockerfile` (build links point at this fork).
+
+After a rebase: take upstream's version of `i18n/en.json`, then run `rebrand-i18n.mjs`; for any other
+conflict keep upstream's file and redo the one-line change from the list above.
+
 ## Updating to a new upstream release
 
 `household-upstream-watch.yml` opens an issue "Upstream release vX.Y.Z available"

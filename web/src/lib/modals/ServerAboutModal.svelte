@@ -1,5 +1,6 @@
 <script lang="ts">
   import ServerAboutItem from '$lib/components/ServerAboutItem.svelte';
+  import { brand } from '$lib/household/brand/brand';
   import { locale } from '$lib/stores/preferences.store';
   import { type ServerAboutResponseDto, type ServerVersionHistoryResponseDto } from '@immich/sdk';
   import { Alert, Label, Modal, ModalBody } from '@immich/ui';
@@ -22,7 +23,7 @@
         <Alert color="warning" title={$t('main_branch_warning')} class="col-span-full" size="small" />
       {/if}
 
-      <ServerAboutItem id="immich" title="Immich" version={info.version} versionHref={info.versionUrl} />
+      <ServerAboutItem id="immich" title="Photos" version={info.version} versionHref={info.versionUrl} />
       <ServerAboutItem id="exif" title="ExifTool" version={info.exiftool} />
       <ServerAboutItem id="nodejs" title="Node.js" version={info.nodejs} />
       <ServerAboutItem id="libvips" title="Libvips" version={info.libvips} />
@@ -69,6 +70,11 @@
           versionHref={info.buildImageUrl}
         />
       {/if}
+
+      <p class="col-span-full text-xs text-gray-500 dark:text-gray-400">
+        Based on Immich (AGPL-3.0). Source code:
+        <a class="underline" href={brand.sourceUrl} target="_blank" rel="noreferrer">{brand.sourceUrl}</a>
+      </p>
 
       <div class="col-span-full">
         <Label size="small" color="primary" for="version-history">{$t('version_history')}</Label>

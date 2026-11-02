@@ -4,6 +4,8 @@ name: Household guard
 # stay schema-identical to its upstream base so the database can always move to a
 # plain upstream release. Fails if anything under server/src/schema/migrations/
 # differs from the tag in household/BASE_TAG.
+#
+# It also keeps Immich's own name and logo out of what people see (household/brand/check-brand.mjs).
 
 on:
   push:
@@ -41,3 +43,16 @@ jobs:
             exit 1
           fi
           echo "OK: no migration changes relative to ${base}"
+
+  brand:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check the name and logo are Photos', not Immich's
+        run: node household/brand/check-brand.mjs

@@ -1,19 +1,26 @@
 {
-  "background_color": "#ffffff",
-  "description": "Self-hosted photo and video backup solution directly from your mobile phone.",
+  "background_color": "#0e0c0d",
+  "theme_color": "#d92d6b",
+  "description": "Your own photos and videos, at home.",
   "dir": "auto",
   "display": "standalone",
   "icons": [
     {
       "purpose": "any",
       "sizes": "192x192",
-      "src": "manifest-icon-192.maskable.png",
+      "src": "manifest-icon-192.png",
       "type": "image/png"
     },
     {
       "purpose": "any",
       "sizes": "512x512",
-      "src": "manifest-icon-512.maskable.png",
+      "src": "manifest-icon-512.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "maskable",
+      "sizes": "192x192",
+      "src": "manifest-icon-192.maskable.png",
       "type": "image/png"
     },
     {
@@ -24,21 +31,21 @@
     }
   ],
   "lang": "en",
-  "name": "Immich",
-  "short_name": "Immich",
+  "name": "Photos",
+  "short_name": "Photos",
   "shortcuts": [
     {
       "name": "Photos",
       "url": "/photos"
     },
     {
-      "name": "Albums",
-      "url": "/albums"
+      "name": "Search",
+      "url": "/search"
     },
     {
-      "name": "Map",
-      "url": "/map"
+      "name": "Albums",
+      "url": "/albums"
     }
   ],
-  "start_url": "/"
+  "start_url": "/photos"
 }

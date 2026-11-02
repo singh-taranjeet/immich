@@ -1,5 +1,6 @@
 @import 'tailwindcss';
 @import '@immich/ui/theme/default.css';
+@import './lib/household/brand/theme.css';
 
 @source "../node_modules/@immich/ui";
 /* @import '../../../ui/packages/ui/dist/theme/default.css'; */
@@ -114,6 +115,8 @@
     /* Used by layouts to ensure proper spacing between navbar and content */
     --navbar-height: calc(4.5rem + 4px);
     --navbar-height-md: calc(4.5rem + 4px - 14px);
+    /* The phone's bottom tab bar (household/BottomTabs.svelte), with the home-indicator space */
+    --tabbar-height: calc(3.5rem + env(safe-area-inset-bottom));
   }
 
   :root.dark {

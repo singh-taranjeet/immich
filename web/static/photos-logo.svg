@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <title>Photos</title>
+  <defs>
+    <linearGradient id="hp-g" x1="6" y1="0" x2="58" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#f472b6"/>
+      <stop offset="1" stop-color="#f97316"/>
+    </linearGradient>
+    <clipPath id="hp-c"><rect width="64" height="64" rx="18"/></clipPath>
+  </defs>
+  <rect width="64" height="64" rx="18" fill="url(#hp-g)"/>
+  <g clip-path="url(#hp-c)">
+    <circle cx="43" cy="21" r="7.5" fill="#fff" fill-opacity=".95"/>
+    <path d="M-4 56 L18 27.5 Q22.5 22 27 27.5 L52 58 V72 H-4Z" fill="#fff" fill-opacity=".55"/>
+    <path d="M18 72 L40 38.5 Q44.5 33 49 38.5 L72 64 V72Z" fill="#fff" fill-opacity=".93"/>
+  </g>
+</svg>
