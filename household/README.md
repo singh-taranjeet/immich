@@ -54,6 +54,14 @@ kept to a few places so an upstream upgrade stays a rebase, not a rewrite.
 After a rebase: take upstream's version of `i18n/en.json`, then run `rebrand-i18n.mjs`; for any other
 conflict keep upstream's file and redo the one-line change from the list above.
 
+## Security fixes taken early
+
+Two upstream fixes, placed on v3.3.5 because it is not worth a whole upgrade. When the base moves to a release that has
+them (3.4.3 and 4.x do), drop this commit in the rebase: `git rebase` says it is already there, or take upstream's side.
+
+- [#34126](https://github.com/immich-app/immich/pull/34126) (v3.4.3): metadata hidden as JSON inside an uploaded file is ignored.
+- [#32600](https://github.com/immich-app/immich/pull/32600) (v3.4.0): the sign-in's state cookie is only set for a state the server made.
+
 ## Updating to a new upstream release
 
 `household-upstream-watch.yml` opens an issue "Upstream release vX.Y.Z available"
